@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fußpflege Minut – Rottenburg am Neckar</title>
+  <meta name="description" content="Professionelle Fußpflege, Fußreflexzonenmassage und Head Spa in Rottenburg am Neckar. Jetzt Termin per WhatsApp anfragen!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #FAF7F4;
+      --bg-alt:      #F0EAE3;
+      --accent:      #C9A98A;
+      --accent-dark: #A0745A;
+      --accent-deep: #7A5540;
+      --text:        #2C2C2C;
+      --text-muted:  #6B6B6B;
+      --white:       #FFFFFF;
+      --radius:      14px;
+      --shadow:      0 4px 28px rgba(0,0,0,0.08);
+      --shadow-lg:   0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.15;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 200;
+      background: rgba(250,247,244,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,169,138,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 68px;
+      transition: box-shadow 0.3s;
+    }
+
+    #nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--accent-deep);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent-dark); }
+
+    .nav-cta {
+      background: var(--accent-dark);
+      color: var(--white) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+    }
+
+    .nav-cta:hover { background: var(--accent-deep); color: var(--white) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      transition: all 0.3s;
+      border-radius: 2px;
+    }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 1.5rem 5rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=1600&q=80')
+                  center / cover no-repeat;
+      transform: scale(1.04);
+      transition: transform 8s ease-out;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(20,10,5,0.62) 0%, rgba(60,30,15,0.45) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 680px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.38rem 1.1rem;
+      border: 1px solid rgba(201,169,138,0.7);
+      border-radius: 50px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      background: rgba(201,169,138,0.12);
+    }
+
+    #hero h1 {
+      font-size: clamp(2.6rem, 6.5vw, 4.8rem);
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 1.1rem;
+    }
+
+    #hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.82);
+      max-width: 500px;
+      margin: 0 auto 2.75rem;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── BUTTONS ─────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.85rem 2.1rem;
+      border-radius: 50px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      color: var(--white);
+      box-shadow: 0 4px 18px rgba(160,116,90,0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(160,116,90,0.45);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.7);
+    }
+
+    .btn-ghost:hover {
+      background: var(--white);
+      color: var(--text);
+      border-color: var(--white);
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: var(--white);
+      box-shadow: 0 4px 18px rgba(37,211,102,0.35);
+    }
+
+    .btn-wa:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(37,211,102,0.45);
+    }
+
+    /* ─── SECTION SHELL ───────────────────────────────────── */
+    section { padding: 5.5rem 1.5rem; }
+
+    .inner { max-width: 1120px; margin: 0 auto; }
+
+    .sec-label {
+      display: block;
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 0.65rem;
+    }
+
+    .sec-title {
+      text-align: center;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .sec-sub {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 3.75rem;
+      font-size: 1rem;
+    }
+
+    /* ─── WHY US ──────────────────────────────────────────── */
+    #warum { background: var(--bg-alt); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .why-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .why-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .why-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      margin: 0 auto 1.5rem;
+    }
+
+    .why-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .why-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* ─── SERVICES ────────────────────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .service-body { padding: 1.85rem 1.75rem; }
+
+    .service-body h3 {
+      font-size: 1.55rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .service-body p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .service-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-bottom: 0.5rem;
+    }
+    .service-price span { font-size: 0.9rem; font-weight: 400; color: var(--text-muted); }
+    .service-note { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem; font-style: italic; border-left: 2px solid var(--accent); padding-left: 0.75rem; }
+
+    /* Category header */
+    .cat-block { margin-top: 4rem; }
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid var(--bg-alt);
+    }
+    .cat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      flex-shrink: 0;
+    }
+    .cat-header h3 { font-size: 1.85rem; margin-bottom: 0.15rem; }
+    .cat-header p { color: var(--text-muted); font-size: 0.92rem; }
+
+    /* Price cards */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .price-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .price-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .price-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.65rem; }
+    .price-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      line-height: 1;
+    }
+    .dur {
+      background: var(--bg-alt);
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 50px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+    .price-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; margin-bottom: 0.55rem; font-weight: 600; }
+    .price-card p { color: var(--text-muted); font-size: 0.875rem; line-height: 1.65; flex: 1; }
+    .price-card-link {
+      margin-top: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .price-card-link:hover { color: var(--accent-deep); }
+
+    /* ─── TESTIMONIALS ────────────────────────────────────── */
+    #bewertungen { background: var(--bg-alt); }
+
+    .google-rating {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .g-stars { color: #D4AF37; font-size: 1.3rem; letter-spacing: 0.05em; }
+    .g-score { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 600; color: var(--text); }
+    .g-meta  { color: var(--text-muted); font-size: 0.9rem; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .testi-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem 1.85rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stars { color: #D4AF37; font-size: 1.05rem; margin-bottom: 1rem; }
+
+    .testi-card blockquote {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-style: italic;
+      margin-bottom: 1.4rem;
+      line-height: 1.65;
+    }
+
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent-dark);
+      flex-shrink: 0;
+    }
+
+    .author-name { font-weight: 700; font-size: 0.9rem; }
+    .author-loc  { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ─── CONTACT ─────────────────────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-size: 1.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-tagline {
+      color: var(--text-muted);
+      margin-bottom: 2.25rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .c-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .c-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+    .c-value { font-weight: 700; margin-top: 0.1rem; font-size: 1rem; }
+    .c-value a { color: var(--text); text-decoration: none; }
+    .c-value a:hover { color: var(--accent-dark); }
+
+    .map-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      height: 380px;
+    }
+
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+    /* ─── WHATSAPP FLOAT ──────────────────────────────────── */
+    #wa-float {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #25D366;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 22px rgba(37,211,102,0.5);
+      transition: all 0.22s;
+    }
+
+    #wa-float:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.6);
+    }
+
+    #wa-float svg { width: 22px; height: 22px; }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: #1E1510;
+      color: rgba(255,255,255,0.6);
+      padding: 2.75rem 1.5rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    footer p { font-size: 0.85rem; }
+    footer a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--accent); }
+    footer .divider { margin: 1.25rem auto; width: 40px; height: 1px; background: rgba(201,169,138,0.3); }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 860px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .map-wrap { height: 300px; }
+    }
+
+    @media (max-width: 700px) {
+      #nav { padding: 0 1.25rem; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0; right: 0;
+        background: var(--bg);
+        flex-direction: column;
+        gap: 0;
+        border-bottom: 1px solid var(--bg-alt);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      }
+
+      .nav-links li a {
+        display: block;
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--bg-alt);
+      }
+
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+
+      .nav-cta { display: none; }
+
+      #wa-float span { display: none; }
+      #wa-float { padding: 1rem; border-radius: 50%; }
+    }
+
+    /* ─── ANIMATIONS ──────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ════════════════════════════════════════════════ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Fußpflege Minut</a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#warum">Über uns</a></li>
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#bewertungen">Bewertungen</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li>
+      <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="nav-cta">
+        Termin anfragen
+      </a>
+    </li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Menü öffnen" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══ HERO ════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-content">
+    <span class="pill">Professionelle Fußpflege · Rottenburg am Neckar</span>
+    <h1>Ihre Füße verdienen das Beste</h1>
+    <p>Willkommen bei Fußpflege Minut – Ihrem Wohlfühlort für professionelle Fußpflege, Reflexzonenmassage und Head Spa.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="btn btn-wa">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Termin per WhatsApp
+      </a>
+      <a href="#leistungen" class="btn btn-ghost">Unsere Leistungen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ══════════════════════════════════════════════ -->
+<section id="warum">
+  <div class="inner">
+    <span class="sec-label">Warum Minut?</span>
+    <h2 class="sec-title">Qualität, die man spürt</h2>
+    <p class="sec-sub">Wir legen höchsten Wert auf Hygiene, persönliche Betreuung und Ihr individuelles Wohlbefinden.</p>
+
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-icon">🛡️</div>
+        <h3>Sterilisierte Instrumente</h3>
+        <p>Alle Instrumente werden nach höchsten Hygienestandards aufbereitet und sterilisiert. Ihre Gesundheit steht bei uns an erster Stelle.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">✨</div>
+        <h3>Individuelle Behandlung</h3>
+        <p>Jede Behandlung wird persönlich auf Ihre Bedürfnisse abgestimmt – mit professioneller Beratung und hochwertigen Pflegeprodukten.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">📍</div>
+        <h3>Zentrale Lage</h3>
+        <p>Unser Studio liegt zentral in Rottenburg am Neckar und ist bequem mit öffentlichen Verkehrsmitteln und dem Auto erreichbar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ════════════════════════════════════════════ -->
+<section id="leistungen">
+  <div class="inner">
+    <span class="sec-label">Unsere Leistungen</span>
+    <h2 class="sec-title">Was wir für Sie tun</h2>
+    <p class="sec-sub">Von klassischer Fußpflege bis zur exklusiven Head Spa – entdecken Sie unser vollständiges Angebot mit transparenten Preisen.</p>
+
+    <!-- Fußpflege + Reflexzonenmassage -->
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <img
+          class="service-img"
+          src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700&q=80"
+          alt="Fußpflege"
+          loading="lazy"
+        >
+        <div class="service-body">
+          <div class="service-price">€ 42</div>
+          <h3>Fußpflege</h3>
+          <p>Beginnt mit einem wohltuenden Fußbad, gefolgt von präziser Nagelpflege, sanfter Hornhautentfernung und der Behandlung von Druckstellen. Abschluss mit einer entspannenden Massage mit hochwertiger Feuchtigkeitscreme.</p>
+          <p class="service-note">Geeignet für Personen mit Hornhautproblemen, Diabetiker, Sportler, Senioren und alle, die gesunde Füße schätzen.</p>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <img
+          class="service-img"
+          src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=700&q=80"
+          alt="Fußreflexzonenmassage"
+          loading="lazy"
+        >
+        <div class="service-body">
+          <div class="service-price">€ 33 <span>· 30 Min.</span></div>
+          <h3>Fußreflexzonenmassage</h3>
+          <p>Gezielte Druckpunktmassage an spezifischen Fußzonen zur Stimulierung entsprechender Körperbereiche. Fördert tiefe Entspannung, lindert Kopf- und Rückenschmerzen, verbessert den Schlaf, stärkt das Immunsystem, regt die Durchblutung an und unterstützt die Hormonbalance.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Head Spa -->
+    <div class="cat-block">
+      <div class="cat-header fade-in">
+        <div class="cat-icon">🧖‍♀️</div>
+        <div>
+          <h3>Head Spa</h3>
+          <p>Luxuriöse Kopfhautbehandlungen für tiefe Entspannung und Regeneration</p>
+        </div>
+      </div>
+      <div class="price-grid">
+        <div class="price-card fade-in">
+          <div class="price-card-top">
+            <div class="price-tag">€ 89</div>
+            <span class="dur">50 Min.</span>
+          </div>
+          <h4>Head Spa Classic</h4>
+          <p>Kopfhautanalyse, Stimulation, warme Ölanwendung, Peeling, Haarwäsche mit intensiver Massage, Maske, Bedampfung und Ausspülen.</p>
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">
+            ↗ Termin anfragen
+          </a>
+        </div>
+
+        <div class="price-card fade-in">
+          <div class="price-card-top">
+            <div class="price-tag">€ 119</div>
+            <span class="dur">70 Min.</span>
+          </div>
+          <h4>Head Spa Premium</h4>
+          <p>Classic-Behandlung plus intensive Gesichts-, Nacken- und Dékolletémassage für ein ganzheitliches Verwöhnerlebnis.</p>
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">
+            ↗ Termin anfragen
+          </a>
+        </div>
+
+        <div class="price-card fade-in">
+          <div class="price-card-top">
+            <div class="price-tag">€ 149</div>
+            <span class="dur">90 Min.</span>
+          </div>
+          <h4>Head Spa Luxus</h4>
+          <p>Premium-Behandlung plus 20-minütige Fußreflexzonenmassage und wohltuendes warmes Fußbad – das ultimative Wellnesserlebnis.</p>
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">
+            ↗ Termin anfragen
+          </a>
+        </div>
+
+        <div class="price-card fade-in">
+          <div class="price-card-top">
+            <div class="price-tag">€ 49</div>
+            <span class="dur">40 Min.</span>
+          </div>
+          <h4>Head Spa Kids</h4>
+          <p>Speziell für Kinder: Kopfhautanalyse, Stimulation, Haarwäsche mit sanfter Massage, Maske und optional Bedampfung.</p>
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">
+            ↗ Termin anfragen
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Massagen -->
+    <div class="cat-block">
+      <div class="cat-header fade-in">
+        <div class="cat-icon">💆‍♀️</div>
+        <div>
+          <h3>Massagen</h3>
+          <p>Wohltuende Massagetherapien für Körper, Geist und Seele</p>
+        </div>
+      </div>
+      <div class="price-grid">
+        <div class="price-card fade-in">
+          <div class="price-card-top">
+            <div class="price-tag">€ 65</div>
+            <span class="dur">60 Min.</span>
+          </div>
+          <h4>Wellness Massage</h4>
+          <p>Harmonische Kombination aus sanften und festeren Griffen für alle Muskelgruppen. Ideal zum Stressabbau und zur Verbesserung der Durchblutung.</p>
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">↗ Termin anfragen</a>
+        </div>
+
+        <div class="price-card fade-in">
+          <div class="price-card-top">
+            <div class="price-tag">€ 39</div>
+            <span class="dur">30 Min.</span>
+          </div>
+          <h4>Gesichtsmassage</h4>
+          <p>Kombination aus sanfter Massage und gezielter Akupressur. Verjüngt die Haut, reduziert Schwellungen und mildert feine Linien sichtbar.</p>
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">↗ Termin anfragen</a>
+        </div>
+
+        <div class="price-card fade-in">
+          <div class="price-card-top">
+            <div class="price-tag">€ 75</div>
+            <span class="dur">60 Min.</span>
+          </div>
+          <h4>Hot Stone Massage</h4>
+          <p>Erhitzte Basaltsteine werden auf Energiepunkten platziert und über die Haut geführt. Löst tiefe Muskelverspannungen und balanciert die Energie.</p>
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">↗ Termin anfragen</a>
+        </div>
+
+        <div class="price-card fade-in">
+          <div class="price-card-top">
+            <div class="price-tag">€ 75</div>
+            <span class="dur">60 Min.</span>
+          </div>
+          <h4>Ayurveda Massage</h4>
+          <p>Traditionelle indische Heilmassage mit warmen Kräuterölen entlang der Energiebahnen. Harmonisiert die Doshas und unterstützt die Entgiftung.</p>
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">↗ Termin anfragen</a>
+        </div>
+
+        <div class="price-card fade-in">
+          <div class="price-card-top">
+            <div class="price-tag">€ 59</div>
+            <span class="dur">55 Min.</span>
+          </div>
+          <h4>Schröpfen</h4>
+          <p>Therapeutische Sauggläser lösen tiefe Muskelverspannungen, fördern die Durchblutung, unterstützen die Entgiftung und verbessern das Hautbild.</p>
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">↗ Termin anfragen</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ════════════════════════════════════════ -->
+<section id="bewertungen">
+  <div class="inner">
+    <span class="sec-label">Kundenstimmen</span>
+    <h2 class="sec-title">Was unsere Kunden sagen</h2>
+    <p class="sec-sub">Echte Erfahrungen von zufriedenen Kundinnen und Kunden aus Rottenburg und der Region Tübingen.</p>
+
+    <div class="google-rating fade-in">
+      <div class="g-stars">★★★★★</div>
+      <div class="g-score">5,0</div>
+      <div class="g-meta">· 23 Bewertungen auf Google</div>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>„Ich bin schon einige Jahre von Frau Minut betreut und bin rundum zufrieden! Sie ist super kompetent, sehr freundlich und man fühlt sich einfach wohl! Kann ich nur empfehlen!"</blockquote>
+        <div class="testi-author">
+          <div class="avatar">Z</div>
+          <div>
+            <div class="author-name">Zerina Guzonjic</div>
+            <div class="author-loc">Google Bewertung · ★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>„Ich habe das Head Spa Luxus von meinem Mann geschenkt bekommen und fand es sehr entspannend und wohltuend. Es war ein tolles Erlebnis und tat der Seele richtig gut. Gerne immer wieder!"</blockquote>
+        <div class="testi-author">
+          <div class="avatar">A</div>
+          <div>
+            <div class="author-name">Alexandra Kurz</div>
+            <div class="author-loc">Google Bewertung · ★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>„Fr. Minut ist super nette, total freundlich und hochprofessionell. Ich bin total zufrieden mit der erbrachten Leistung! Die Nägel sind wieder gesund gewachsen. Sehr saubere Arbeit und perfektes Ergebnis."</blockquote>
+        <div class="testi-author">
+          <div class="avatar">A</div>
+          <div>
+            <div class="author-name">Alex Pfrommer</div>
+            <div class="author-loc">Google Bewertung · ★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>„Meine Frau war heute zum ersten Mal bei Andrea Minut zum Head Spa und war sehr zufrieden. Die Praxis ist sehr schön eingerichtet und wirkt zudem äußerst sauber."</blockquote>
+        <div class="testi-author">
+          <div class="avatar">D</div>
+          <div>
+            <div class="author-name">Domenico Sanfilippo</div>
+            <div class="author-loc">Google Bewertung · ★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>„War heute zum ersten Mal bei Frau Minut und bin aufs Höchste begeistert. Frau Minut ist sehr freundlich und liebenswert. Ich freue mich schon auf das nächste Mal."</blockquote>
+        <div class="testi-author">
+          <div class="avatar">G</div>
+          <div>
+            <div class="author-name">Gaby Neurohr</div>
+            <div class="author-loc">Google Bewertung · ★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>„Ich war sehr zufrieden mit der Fußpflege! Die Behandlung war angenehm und professionell. Frau Minut sehr freundlich und hat sich viel Zeit genommen. Vielen herzlichen Dank!!! Ich komme gerne wieder!"</blockquote>
+        <div class="testi-author">
+          <div class="avatar">A</div>
+          <div>
+            <div class="author-name">Alexandru Galdau</div>
+            <div class="author-loc">Google Bewertung · ★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top: 2.5rem;">
+      <a href="https://www.google.com/maps/search/Fußpflege+Minut+Rottenburg" target="_blank" rel="noopener" class="btn btn-primary">
+        Alle Bewertungen auf Google ansehen
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ══════════════════════════════════════════════ -->
+<section id="kontakt">
+  <div class="inner">
+    <span class="sec-label">Kontakt &amp; Anfahrt</span>
+    <h2 class="sec-title">So finden Sie uns</h2>
+    <p class="sec-sub">Vereinbaren Sie Ihren Termin telefonisch, per WhatsApp oder besuchen Sie uns direkt vor Ort.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <h3>Fußpflege Minut</h3>
+        <p class="contact-tagline">Ihr Wohlfühlstudio in Rottenburg am Neckar</p>
+
+        <div class="contact-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-label">Adresse</div>
+            <div class="c-value">
+              Gartenstr. 88<br>
+              72108 Rottenburg am Neckar
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-label">Telefon</div>
+            <div class="c-value">
+              <a href="tel:+4915143525788">+49 151 43525788</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="c-icon">💬</div>
+          <div>
+            <div class="c-label">WhatsApp</div>
+            <div class="c-value">
+              <a href="https://wa.me/4915143525788" target="_blank" rel="noopener">
+                Nachricht schreiben
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="btn btn-wa" style="margin-top:1.5rem">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Termin per WhatsApp anfragen
+        </a>
+      </div>
+
+      <div class="map-wrap fade-in">
+        <iframe
+          src="https://maps.google.com/maps?q=Gartenstr.+88,+72108+Rottenburg+am+Neckar&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Karte – Fußpflege Minut">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHATSAPP FLOAT ══════════════════════════════════════ -->
+<a href="https://wa.me/4915143525788" target="_blank" rel="noopener" id="wa-float" title="Auf WhatsApp schreiben">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span>WhatsApp</span>
+</a>
+
+<!-- ═══ FOOTER ═══════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">Fußpflege Minut</div>
+  <p>Gartenstr. 88 &middot; 72108 Rottenburg am Neckar</p>
+  <p><a href="tel:+4915143525788">+49 151 43525788</a></p>
+  <div class="divider"></div>
+  <p>&copy; 2026 Fußpflege Minut &middot; Alle Rechte vorbehalten</p>
+</footer>
+
+<!-- ═══ JS ════════════════════════════════════════════════════ -->
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    const links = document.getElementById('navLinks');
+    links.classList.toggle('open');
+  }
+
+  // Close menu on link click
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Nav shadow on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // Subtle parallax on hero bg
+  const heroBg = document.getElementById('heroBg');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight) {
+      heroBg.style.transform = `scale(1.04) translateY(${y * 0.18}px)`;
+    }
+  }, { passive: true });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
