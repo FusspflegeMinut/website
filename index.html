@@ -351,6 +351,9 @@
     }
     .service-price span { font-size: 0.9rem; font-weight: 400; color: var(--text-muted); }
     .service-note { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem; font-style: italic; border-left: 2px solid var(--accent); padding-left: 0.75rem; }
+    .price-list { list-style: none; margin: 0.65rem 0 0.75rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .price-list li { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted); border-bottom: 1px dashed rgba(201,169,138,0.35); padding-bottom: 0.3rem; }
+    .price-list li span:last-child { font-weight: 700; color: var(--accent-dark); white-space: nowrap; }
 
     /* Category header */
     .cat-block { margin-top: 4rem; }
@@ -390,9 +393,31 @@
       display: flex;
       flex-direction: column;
       transition: transform 0.25s, box-shadow 0.25s;
+      overflow: hidden;
     }
+    .price-card.with-img { padding: 0; }
     .price-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .price-card-img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      display: block;
+    }
+    .price-card-body {
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
     .price-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.65rem; }
+    .cat-featured-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      margin-bottom: 2rem;
+      display: block;
+    }
     .price-tag {
       font-family: 'Cormorant Garamond', serif;
       font-size: 2.1rem;
@@ -640,7 +665,7 @@
     <li><a href="#bewertungen">Bewertungen</a></li>
     <li><a href="#kontakt">Kontakt</a></li>
     <li>
-      <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="nav-cta">
+      <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="nav-cta" data-wa="general">
         Termin anfragen
       </a>
     </li>
@@ -659,7 +684,7 @@
     <h1>Ihre Füße verdienen das Beste</h1>
     <p>Willkommen bei Fußpflege Minut – Ihrem Wohlfühlort für professionelle Fußpflege, Reflexzonenmassage und Head Spa.</p>
     <div class="hero-actions">
-      <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="btn btn-wa">
+      <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="btn btn-wa" data-wa="general">
         <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
         </svg>
@@ -709,22 +734,30 @@
       <div class="service-card fade-in">
         <img
           class="service-img"
-          src="https://images.unsplash.com/photo-1577117633143-a2437fb9bdda?w=700&q=80"
+          src="fusspflege.webp"
           alt="Fußpflege"
           loading="lazy"
         >
         <div class="service-body">
-          <div class="service-price">€ 42</div>
+          <div class="service-price">ab € 42</div>
           <h3>Fußpflege</h3>
+          <ul class="price-list">
+            <li><span>Klassisch</span><span>€ 42</span></li>
+            <li><span>Mit Nagellack</span><span>€ 50</span></li>
+            <li><span>Mit Shellack</span><span>€ 62</span></li>
+          </ul>
           <p>Beginnt mit einem wohltuenden Fußbad, gefolgt von präziser Nagelpflege, sanfter Hornhautentfernung und der Behandlung von Druckstellen. Abschluss mit einer entspannenden Massage mit hochwertiger Feuchtigkeitscreme.</p>
           <p class="service-note">Geeignet für Personen mit Hornhautproblemen, Diabetiker, Sportler, Senioren und alle, die gesunde Füße schätzen.</p>
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link" data-wa="fusspflege" style="margin-top:1.2rem">
+            ↗ Termin anfragen
+          </a>
         </div>
       </div>
 
       <div class="service-card fade-in">
         <img
           class="service-img"
-          src="https://images.unsplash.com/photo-1675159364623-6938e10245f0?w=700&q=80"
+          src="reflexzonenmassage.webp"
           alt="Fußreflexzonenmassage"
           loading="lazy"
         >
@@ -732,6 +765,9 @@
           <div class="service-price">€ 33 <span>· 30 Min.</span></div>
           <h3>Fußreflexzonenmassage</h3>
           <p>Gezielte Druckpunktmassage an spezifischen Fußzonen zur Stimulierung entsprechender Körperbereiche. Fördert tiefe Entspannung, lindert Kopf- und Rückenschmerzen, verbessert den Schlaf, stärkt das Immunsystem, regt die Durchblutung an und unterstützt die Hormonbalance.</p>
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link" data-wa="reflexzone" style="margin-top:1.2rem">
+            ↗ Termin anfragen
+          </a>
         </div>
       </div>
     </div>
@@ -745,6 +781,7 @@
           <p>Luxuriöse Kopfhautbehandlungen für tiefe Entspannung und Regeneration</p>
         </div>
       </div>
+      <img src="head-spa.webp" alt="Head Spa Behandlung" class="cat-featured-img fade-in" loading="lazy">
       <div class="price-grid">
         <div class="price-card fade-in">
           <div class="price-card-top">
@@ -753,7 +790,7 @@
           </div>
           <h4>Head Spa Classic</h4>
           <p>Kopfhautanalyse, Stimulation, warme Ölanwendung, Peeling, Haarwäsche mit intensiver Massage, Maske, Bedampfung und Ausspülen.</p>
-          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link" data-wa="headSpaClassic">
             ↗ Termin anfragen
           </a>
         </div>
@@ -765,7 +802,7 @@
           </div>
           <h4>Head Spa Premium</h4>
           <p>Classic-Behandlung plus intensive Gesichts-, Nacken- und Dékolletémassage für ein ganzheitliches Verwöhnerlebnis.</p>
-          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link" data-wa="headSpaPremium">
             ↗ Termin anfragen
           </a>
         </div>
@@ -777,7 +814,7 @@
           </div>
           <h4>Head Spa Luxus</h4>
           <p>Premium-Behandlung plus 20-minütige Fußreflexzonenmassage und wohltuendes warmes Fußbad – das ultimative Wellnesserlebnis.</p>
-          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link" data-wa="headSpaLuxus">
             ↗ Termin anfragen
           </a>
         </div>
@@ -789,7 +826,7 @@
           </div>
           <h4>Head Spa Kids</h4>
           <p>Speziell für Kinder: Kopfhautanalyse, Stimulation, Haarwäsche mit sanfter Massage, Maske und optional Bedampfung.</p>
-          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">
+          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link" data-wa="headSpaKids">
             ↗ Termin anfragen
           </a>
         </div>
@@ -806,54 +843,69 @@
         </div>
       </div>
       <div class="price-grid">
-        <div class="price-card fade-in">
-          <div class="price-card-top">
-            <div class="price-tag">€ 65</div>
-            <span class="dur">60 Min.</span>
+        <div class="price-card with-img fade-in">
+          <img src="wellness-massage.webp" alt="Wellness Massage" class="price-card-img" loading="lazy">
+          <div class="price-card-body">
+            <div class="price-card-top">
+              <div class="price-tag">€ 65</div>
+              <span class="dur">60 Min.</span>
+            </div>
+            <h4>Wellness Massage</h4>
+            <p>Harmonische Kombination aus sanften und festeren Griffen für alle Muskelgruppen. Ideal zum Stressabbau und zur Verbesserung der Durchblutung.</p>
+            <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link" data-wa="wellness">↗ Termin anfragen</a>
           </div>
-          <h4>Wellness Massage</h4>
-          <p>Harmonische Kombination aus sanften und festeren Griffen für alle Muskelgruppen. Ideal zum Stressabbau und zur Verbesserung der Durchblutung.</p>
-          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">↗ Termin anfragen</a>
         </div>
 
-        <div class="price-card fade-in">
-          <div class="price-card-top">
-            <div class="price-tag">€ 39</div>
-            <span class="dur">30 Min.</span>
+        <div class="price-card with-img fade-in">
+          <img src="gesichtsmassage.webp" alt="Gesichtsmassage" class="price-card-img" loading="lazy">
+          <div class="price-card-body">
+            <div class="price-card-top">
+              <div class="price-tag">€ 39</div>
+              <span class="dur">30 Min.</span>
+            </div>
+            <h4>Gesichtsmassage</h4>
+            <p>Kombination aus sanfter Massage und gezielter Akupressur. Verjüngt die Haut, reduziert Schwellungen und mildert feine Linien sichtbar.</p>
+            <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link" data-wa="gesicht">↗ Termin anfragen</a>
           </div>
-          <h4>Gesichtsmassage</h4>
-          <p>Kombination aus sanfter Massage und gezielter Akupressur. Verjüngt die Haut, reduziert Schwellungen und mildert feine Linien sichtbar.</p>
-          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">↗ Termin anfragen</a>
         </div>
 
-        <div class="price-card fade-in">
-          <div class="price-card-top">
-            <div class="price-tag">€ 75</div>
-            <span class="dur">60 Min.</span>
+        <div class="price-card with-img fade-in">
+          <img src="hot-stone.webp" alt="Hot Stone Massage" class="price-card-img" loading="lazy">
+          <div class="price-card-body">
+            <div class="price-card-top">
+              <div class="price-tag">€ 75</div>
+              <span class="dur">60 Min.</span>
+            </div>
+            <h4>Hot Stone Massage</h4>
+            <p>Erhitzte Basaltsteine werden auf Energiepunkten platziert und über die Haut geführt. Löst tiefe Muskelverspannungen und balanciert die Energie.</p>
+            <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link" data-wa="hotStone">↗ Termin anfragen</a>
           </div>
-          <h4>Hot Stone Massage</h4>
-          <p>Erhitzte Basaltsteine werden auf Energiepunkten platziert und über die Haut geführt. Löst tiefe Muskelverspannungen und balanciert die Energie.</p>
-          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">↗ Termin anfragen</a>
         </div>
 
-        <div class="price-card fade-in">
-          <div class="price-card-top">
-            <div class="price-tag">€ 75</div>
-            <span class="dur">60 Min.</span>
+        <div class="price-card with-img fade-in">
+          <img src="ayurveda.webp" alt="Ayurveda Massage" class="price-card-img" loading="lazy">
+          <div class="price-card-body">
+            <div class="price-card-top">
+              <div class="price-tag">€ 75</div>
+              <span class="dur">60 Min.</span>
+            </div>
+            <h4>Ayurveda Massage</h4>
+            <p>Traditionelle indische Heilmassage mit warmen Kräuterölen entlang der Energiebahnen. Harmonisiert die Doshas und unterstützt die Entgiftung.</p>
+            <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link" data-wa="ayurveda">↗ Termin anfragen</a>
           </div>
-          <h4>Ayurveda Massage</h4>
-          <p>Traditionelle indische Heilmassage mit warmen Kräuterölen entlang der Energiebahnen. Harmonisiert die Doshas und unterstützt die Entgiftung.</p>
-          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">↗ Termin anfragen</a>
         </div>
 
-        <div class="price-card fade-in">
-          <div class="price-card-top">
-            <div class="price-tag">€ 59</div>
-            <span class="dur">55 Min.</span>
+        <div class="price-card with-img fade-in">
+          <img src="schroepfen.webp" alt="Schröpfen" class="price-card-img" loading="lazy">
+          <div class="price-card-body">
+            <div class="price-card-top">
+              <div class="price-tag">€ 59</div>
+              <span class="dur">55 Min.</span>
+            </div>
+            <h4>Schröpfen</h4>
+            <p>Therapeutische Sauggläser lösen tiefe Muskelverspannungen, fördern die Durchblutung, unterstützen die Entgiftung und verbessern das Hautbild.</p>
+            <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link" data-wa="schroepfen">↗ Termin anfragen</a>
           </div>
-          <h4>Schröpfen</h4>
-          <p>Therapeutische Sauggläser lösen tiefe Muskelverspannungen, fördern die Durchblutung, unterstützen die Entgiftung und verbessern das Hautbild.</p>
-          <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="price-card-link">↗ Termin anfragen</a>
         </div>
       </div>
     </div>
@@ -961,7 +1013,7 @@
   <div class="inner">
     <span class="sec-label">Kontakt &amp; Anfahrt</span>
     <h2 class="sec-title">So finden Sie uns</h2>
-    <p class="sec-sub">Vereinbaren Sie Ihren Termin telefonisch, per WhatsApp oder besuchen Sie uns direkt vor Ort.</p>
+    <p class="sec-sub">Für Terminanfragen bevorzugen wir WhatsApp – schnell, unkompliziert und direkt. Schreiben Sie uns einfach!</p>
 
     <div class="contact-grid">
       <div class="contact-info fade-in">
@@ -994,14 +1046,14 @@
           <div>
             <div class="c-label">WhatsApp</div>
             <div class="c-value">
-              <a href="https://wa.me/4915143525788" target="_blank" rel="noopener">
+              <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" data-wa="general">
                 Nachricht schreiben
               </a>
             </div>
           </div>
         </div>
 
-        <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="btn btn-wa" style="margin-top:1.5rem">
+        <a href="https://wa.me/4915143525788" target="_blank" rel="noopener" class="btn btn-wa" style="margin-top:1.5rem" data-wa="general">
           <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
           </svg>
@@ -1023,11 +1075,11 @@
 </section>
 
 <!-- ═══ WHATSAPP FLOAT ══════════════════════════════════════ -->
-<a href="https://wa.me/4915143525788" target="_blank" rel="noopener" id="wa-float" title="Auf WhatsApp schreiben">
+<a href="https://wa.me/4915143525788" target="_blank" rel="noopener" id="wa-float" title="Termin per WhatsApp anfragen" data-wa="general">
   <svg viewBox="0 0 24 24" fill="currentColor">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
   </svg>
-  <span>WhatsApp</span>
+  <span>Jetzt anfragen</span>
 </a>
 
 <!-- ═══ FOOTER ═══════════════════════════════════════════════ -->
@@ -1080,6 +1132,28 @@
   }, { threshold: 0.12 });
 
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // WhatsApp pre-filled booking messages
+  const WA_BASE = 'https://wa.me/4915143525788?text=';
+  const WA_MSG = {
+    general:        'Hallo, ich möchte gerne einen Termin bei Fußpflege Minut in Rottenburg am Neckar anfragen. Wann hätten Sie einen freien Termin?',
+    fusspflege:     'Hallo, ich möchte gerne einen Termin für Fußpflege bei Fußpflege Minut in Rottenburg am Neckar anfragen. Wann hätten Sie einen freien Termin?',
+    reflexzone:     'Hallo, ich interessiere mich für eine Fußreflexzonenmassage (30 Min., € 33) bei Fußpflege Minut in Rottenburg am Neckar. Wann wäre ein Termin möglich?',
+    headSpaClassic: 'Hallo, ich möchte gerne einen Termin für das Head Spa Classic (50 Min., € 89) bei Fußpflege Minut in Rottenburg am Neckar anfragen. Wann wäre ein Termin möglich?',
+    headSpaPremium: 'Hallo, ich möchte gerne einen Termin für das Head Spa Premium (70 Min., € 119) bei Fußpflege Minut in Rottenburg am Neckar anfragen. Wann wäre ein Termin möglich?',
+    headSpaLuxus:   'Hallo, ich möchte gerne einen Termin für das Head Spa Luxus (90 Min., € 149) bei Fußpflege Minut in Rottenburg am Neckar anfragen. Wann wäre ein Termin möglich?',
+    headSpaKids:    'Hallo, ich möchte gerne einen Termin für das Head Spa Kids (40 Min., € 49) bei Fußpflege Minut in Rottenburg am Neckar anfragen. Wann wäre ein Termin möglich?',
+    wellness:       'Hallo, ich interessiere mich für eine Wellness Massage (60 Min., € 65) bei Fußpflege Minut in Rottenburg am Neckar. Wann hätten Sie einen freien Termin?',
+    gesicht:        'Hallo, ich interessiere mich für eine Gesichtsmassage (30 Min., € 39) bei Fußpflege Minut in Rottenburg am Neckar. Wann hätten Sie einen freien Termin?',
+    hotStone:       'Hallo, ich interessiere mich für eine Hot Stone Massage (60 Min., € 75) bei Fußpflege Minut in Rottenburg am Neckar. Wann hätten Sie einen freien Termin?',
+    ayurveda:       'Hallo, ich interessiere mich für eine Ayurveda Massage (60 Min., € 75) bei Fußpflege Minut in Rottenburg am Neckar. Wann hätten Sie einen freien Termin?',
+    schroepfen:     'Hallo, ich interessiere mich für eine Schröpf-Behandlung (55 Min., € 59) bei Fußpflege Minut in Rottenburg am Neckar. Wann hätten Sie einen freien Termin?',
+  };
+
+  document.querySelectorAll('[data-wa]').forEach(el => {
+    const msg = WA_MSG[el.dataset.wa];
+    if (msg) el.href = WA_BASE + encodeURIComponent(msg);
+  });
 </script>
 
 </body>
